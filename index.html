@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hina Tanveer — Storyboard Artist</title>
+<meta name="description" content="Storyboards for SaaS explainer and product demo videos by Hina Tanveer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16151a;--muted:#6b6872;--line:#e6e3ea;--bg:#faf9f7;--card:#fff;--accent:#5b4bdb}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+nav{position:sticky;top:0;z-index:5;background:rgba(250,249,247,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:62px}
+.logo{font-family:Fraunces,serif;font-weight:600;font-size:19px;text-decoration:none}
+nav ul{display:flex;gap:26px;list-style:none;font-size:14px}
+nav ul a{text-decoration:none;color:var(--muted)} nav ul a:hover{color:var(--ink)}
+header.wrap{padding-top:96px;padding-bottom:72px}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
+h1{font-family:Fraunces,serif;font-weight:400;font-size:clamp(40px,6.4vw,76px);line-height:1.04;letter-spacing:-.02em;margin:18px 0 26px;max-width:14ch}
+h1 em{font-style:italic;color:var(--accent)}
+.lede{font-size:19px;color:var(--muted);max-width:58ch}
+.stats{display:flex;gap:48px;margin-top:44px;flex-wrap:wrap}
+.stats b{display:block;font-family:Fraunces,serif;font-size:34px;font-weight:400}
+.stats span{font-size:13px;color:var(--muted)}
+section.wrap{padding-top:64px;padding-bottom:64px}
+h2{font-family:Fraunces,serif;font-weight:400;font-size:34px;letter-spacing:-.01em;margin-bottom:10px}
+.sub{color:var(--muted);margin-bottom:40px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:34px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .25s,box-shadow .25s;text-align:left;font:inherit;color:inherit}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(40,30,90,.28)}
+.card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.card .cover{aspect-ratio:16/9;width:100%;display:block;object-fit:cover;background:#eee}
+.card .body{padding:20px 22px 22px}
+.meta{font-size:12.5px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}
+.meta i{font-style:normal;padding:2px 9px;border:1px solid var(--line);border-radius:99px}
+.card h3{font-size:20px;font-weight:600;margin:10px 0 6px}
+.card p{color:var(--muted);font-size:15px}
+.strip{display:flex;gap:4px;padding:0 22px 22px}
+.strip img{flex:1;min-width:0;aspect-ratio:16/9;object-fit:cover;border-radius:4px;opacity:.9}
+.card.wide{grid-column:1/-1}
+.card.wide .inner{display:grid;grid-template-columns:1.5fr 1fr}
+.card.wide .body{display:flex;flex-direction:column;justify-content:center;padding:34px}
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.step{border-top:2px solid var(--ink);padding-top:16px}
+.step b{font-family:Fraunces,serif;font-weight:400;font-size:15px;color:var(--accent)}
+.step h4{font-size:17px;margin:6px 0}
+.step p{color:var(--muted);font-size:14.5px}
+.about{display:grid;grid-template-columns:1fr 1.3fr;gap:60px;align-items:start}
+.about p{color:var(--muted);margin-bottom:14px;font-size:16.5px}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.skills span{font-size:13px;padding:6px 12px;border-radius:99px;background:#efedf7;color:#3d3480}
+footer.wrap{border-top:1px solid var(--line);padding-top:56px;padding-bottom:64px;margin-top:40px}
+footer h2{font-size:clamp(30px,4.4vw,48px);max-width:20ch}
+.btn{display:inline-block;margin-top:22px;padding:13px 22px;background:var(--ink);color:#fff;border-radius:99px;text-decoration:none;font-weight:500;font-size:15px}
+.btn:hover{background:var(--accent)}
+.copy{margin-top:48px;font-size:13px;color:var(--muted)}
+/* viewer */
+#viewer{position:fixed;inset:0;background:rgba(14,13,18,.96);z-index:20;display:none;flex-direction:column;color:#fff}
+#viewer.open{display:flex}
+.vtop{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;font-size:14px}
+.vtop h5{font-size:16px;font-weight:600}
+.vtop small{color:#a9a6b3;margin-left:10px}
+.vbtn{flex:none;background:rgba(255,255,255,.1);border:0;color:#fff;width:42px;height:42px;border-radius:50%;font-size:20px;cursor:pointer}
+.vbtn:hover{background:rgba(255,255,255,.22)}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;gap:16px;padding:0 20px;min-height:0}
+.stage img{min-width:0;max-width:min(calc(100% - 120px),1440px);max-height:100%;border-radius:6px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.vfilm{display:flex;gap:6px;overflow-x:auto;padding:14px 24px 20px;scrollbar-width:thin}
+.vfilm img{height:58px;aspect-ratio:16/9;object-fit:cover;border-radius:3px;opacity:.4;cursor:pointer;border:2px solid transparent;flex:none}
+.vfilm img.on{opacity:1;border-color:#fff}
+@media(max-width:860px){.grid,.process,.about,.card.wide .inner{grid-template-columns:1fr}.card.wide{grid-column:auto}nav ul{gap:16px}.stage .vbtn{display:none}header.wrap{padding-top:64px;padding-bottom:48px}.stage img{max-width:100%}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="#">Hina Tanveer</a>
+<ul><li><a href="#work">Work</a></li><li><a href="#process">Process</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
+
+<header class="wrap">
+  <div class="eyebrow">Storyboard Artist</div>
+  <h1>I turn complex products into <em>stories</em> people follow.</h1>
+  <p class="lede">Frame-by-frame storyboards for SaaS explainer, launch and product demo videos — from the first “here’s the problem” beat to the final call to action.</p>
+  <div class="stats" id="stats"></div>
+</header>
+
+<section id="work" class="wrap">
+  <h2>Selected work</h2>
+  <p class="sub">Click any project to step through the full board, frame by frame. Use ← → to navigate.</p>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="process" class="wrap">
+  <h2>How I board a video</h2>
+  <p class="sub">Every project follows the same narrative spine, tuned to the product and audience.</p>
+  <div class="process">
+    <div class="step"><b>01</b><h4>Find the friction</h4><p>Open on a pain the viewer recognises — scattered spreadsheets, “Final_v3_REAL.docx”, a teammate who doesn’t feel heard.</p></div>
+    <div class="step"><b>02</b><h4>Introduce the turn</h4><p>A clean brand reveal that resets the visual tone and signals the shift from problem to solution.</p></div>
+    <div class="step"><b>03</b><h4>Show, don’t list</h4><p>Real UI, cursor-led interactions and callouts so each feature lands as a moment, not a bullet point.</p></div>
+    <div class="step"><b>04</b><h4>Land the promise</h4><p>Close on outcome and a clear call to action, with voiceover written alongside every frame.</p></div>
+  </div>
+</section>
+
+<section id="about" class="wrap about">
+  <div><h2>About</h2></div>
+  <div>
+    <p>I’m Hina Tanveer, a storyboard artist focused on product and explainer videos for software companies. I work across UI-driven demos, character-led narratives and motion-ready boards that animators can pick up and run with.</p>
+    <p>My boards pair every frame with its voiceover line, so clients can read the story and see the pacing before a single second is animated.</p>
+    <div class="skills"><span>Storyboarding</span><span>Explainer videos</span><span>Product demos</span><span>Script &amp; VO pacing</span><span>UI motion planning</span><span>Character scenes</span><span>Brand reveals</span></div>
+  </div>
+</section>
+
+<footer id="contact" class="wrap">
+  <h2>Have a product that needs a story?</h2>
+  <a class="btn" id="contactBtn" href="#">Get in touch</a>
+  <p class="copy">© 2026 Hina Tanveer. Client names and products belong to their respective owners.</p>
+</footer>
+
+<div id="viewer" role="dialog" aria-modal="true" aria-label="Storyboard viewer">
+  <div class="vtop"><div><h5 id="vt" style="display:inline"></h5><small id="vc"></small></div><button class="vbtn" id="vx" aria-label="Close">×</button></div>
+  <div class="stage"><button class="vbtn" id="vp" aria-label="Previous">‹</button><img id="vi" alt=""><button class="vbtn" id="vn" aria-label="Next">›</button></div>
+  <div class="vfilm" id="vf"></div>
+</div>
+
+<script>
+const CONTACT = "mailto:hinatanveer992.0@gmail.com"; // e.g. "mailto:you@example.com" or a LinkedIn URL
+const P=[
+ {id:"carestream",n:43,cover:17,title:"CareStream AI",type:"Product video",date:"Aug 2026",wide:true,
+  desc:"A 43-frame product story for a care-sector compliance platform — from buried policy PDFs to live, legislation-backed answers, staff onboarding, audits and supervisions."},
+ {id:"centific",n:36,cover:8,title:"Centific Flow — Long Form Content Workspace",type:"Product explainer",date:"May 2026",
+  desc:"Showing why long-form translation breaks when it’s chopped into segments, and how a context-aware workspace keeps logic, register and intent intact."},
+ {id:"assembled",n:23,cover:10,title:"AssembledView by Assembled Media",type:"Demo video",date:"Apr 2026",
+  desc:"From “media planning is stuck” to one platform to plan, deliver and pace — a demo built around real-time transparency for agencies and clients."},
+ {id:"autosop",n:19,cover:5,title:"autoSOP.ai",type:"Explainer storyboard",date:"Mar 2026",
+  desc:"Turning scattered documents and “Final_v3_updated_REAL.docx” chaos into structured, controlled and scalable operating procedures."},
+ {id:"attune",n:14,cover:9,title:"Attune",type:"Website explainer",date:"Aug 2026",
+  desc:"A character-led workplace story: a manager moves too fast, a teammate goes quiet, and an AI coach helps repair the moment in Slack."}
+];
+const pad=i=>String(i).padStart(2,"0");
+const src=(p,i,t)=>`assets/${p.id}/${t?"t/":""}f-${pad(i)}.jpg`;
+const g=document.getElementById("grid");
+P.forEach((p,k)=>{
+  const picks=[2,Math.round(p.n*.35),Math.round(p.n*.6),Math.round(p.n*.85)].map(x=>Math.min(Math.max(x,1),p.n));
+  const b=document.createElement("button");b.className="card"+(p.wide?" wide":"");
+  const body=`<div class="body"><div class="meta"><i>${p.type}</i><i>${p.n} frames</i><i>${p.date}</i></div><h3>${p.title}</h3><p>${p.desc}</p></div>`;
+  const cover=`<img class="cover" loading="lazy" src="${src(p,p.cover)}" alt="${p.title} storyboard frame">`;
+  const strip=`<div class="strip">${picks.map(i=>`<img loading="lazy" src="${src(p,i,1)}" alt="">`).join("")}</div>`;
+  b.innerHTML=p.wide?`<div class="inner">${cover}${body}</div>`:cover+body+strip;
+  b.onclick=()=>openV(k,1);g.appendChild(b);
+});
+const tot=P.reduce((a,p)=>a+p.n,0);
+document.getElementById("stats").innerHTML=`<div><b>${P.length}</b><span>Client storyboards</span></div><div><b>${tot}</b><span>Frames boarded</span></div><div><b>SaaS</b><span>Explainers &amp; demos</span></div>`;
+const cb=document.getElementById("contactBtn");
+if(CONTACT)cb.href=CONTACT;else cb.style.display="none";
+
+const V=document.getElementById("viewer"),vi=document.getElementById("vi"),vf=document.getElementById("vf");
+let cp=0,ci=1;
+function openV(k,i){cp=k;const p=P[k];
+  document.getElementById("vt").textContent=p.title;
+  vf.innerHTML="";for(let j=1;j<=p.n;j++){const t=document.createElement("img");t.src=src(p,j,1);t.alt="Frame "+j;t.onclick=()=>show(j);vf.appendChild(t)}
+  V.classList.add("open");document.body.style.overflow="hidden";show(i);}
+function show(i){const p=P[cp];ci=(i-1+p.n)%p.n+1;vi.src=src(p,ci);vi.alt=`${p.title} — frame ${ci}`;
+  document.getElementById("vc").textContent=`Frame ${pad(ci)} / ${pad(p.n)}`;
+  [...vf.children].forEach((t,j)=>t.classList.toggle("on",j===ci-1));vf.children[ci-1].scrollIntoView({block:"nearest",inline:"center"});
+  if(ci<p.n)new Image().src=src(p,ci+1);}
+function closeV(){V.classList.remove("open");document.body.style.overflow=""}
+document.getElementById("vx").onclick=closeV;
+document.getElementById("vp").onclick=()=>show(ci-1);
+document.getElementById("vn").onclick=()=>show(ci+1);
+addEventListener("keydown",e=>{if(!V.classList.contains("open"))return;
+  if(e.key==="Escape")closeV();if(e.key==="ArrowRight")show(ci+1);if(e.key==="ArrowLeft")show(ci-1);});
+</script>
+</body>
+</html>
